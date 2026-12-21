@@ -1,9 +1,9 @@
 <html>
 <head>
-<? 
-$ra=$HTTP_GET_VARS["ra"];
-$sem=$HTTP_GET_VARS["sem"];
-$nome=$HTTP_GET_VARS["nome"];
+<?php require_once __DIR__ . '/../mysql_compat.php'; 
+$ra=$_GET["ra"];
+$sem=$_GET["sem"];
+$nome=$_GET["nome"];
 $nome_s=$nome;
 
 //abre conexao com o banco
@@ -18,7 +18,7 @@ $sessao=session_id();
 </head>
 
 <body>
-<?
+<?php
 //seleciona registros
 $sqltemp="select * from ra_disc inner join doc_disc on ra_disc.id_doc_disc=doc_disc.id_doc_disc where ra = '$ra' and ra_disc.semestre = '$sem' order by disciplina";
 $rstemp_query=mysql_query($sqltemp,$conntemp);
@@ -53,7 +53,7 @@ $nome=mysql_result($rs_nome,0);*/
               
   <td></td>
 </tr></table>
-<?
+<?php
 //envio de e-mail
 	$EmailRemetente = "sti@csv.unesp.br";
 	$EmailDestinatario = "douglas@clp.unesp.br,acgazzola@clp.unesp.br";

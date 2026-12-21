@@ -1,10 +1,10 @@
-<?
+<?php
  /* session_start();
-  session_register("idr_session");
-  session_register("org_session");
-  session_register("dt_session");
-  session_register("name_session");
-  session_register("pass_session");*/
+  $_SESSION['idr_session'] = $idr_session ?? null;
+  $_SESSION['org_session'] = $org_session ?? null;
+  $_SESSION['dt_session'] = $dt_session ?? null;
+  $_SESSION['name_session'] = $name_session ?? null;
+  $_SESSION['pass_session'] = $pass_session ?? null;*/
 ?>
 
 

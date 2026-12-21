@@ -1,8 +1,8 @@
-<?php
+<?php require_once __DIR__ . '/mysql_compat.php';
 //abre conexão com o banco
 include "conexao.php";
 
-$id = $HTTP_GET_VARS['idx'];
+$id = $_GET['idx'];
 
 $sql = "SELECT * FROM perguntas WHERE id_pergunta=$id";
 $sql_q = mysql_query($sql,$conexao) or die ("<h2>Houve erro na gravação dos dados, por favor, clique em voltar e verifique os campos obrigatórios!</h2>");
@@ -23,10 +23,10 @@ $sql_q = mysql_query($sql,$conexao) or die ("<h2>Houve erro na gravação dos dado
     </tr>
     <tr> 
       <td>Pergunta</td>
-	  <? while($rstemp=mysql_fetch_array($sql_q)){
+	  <?php while($rstemp=mysql_fetch_array($sql_q)){
 	  ?>
-      <td><textarea name="pergunta" cols="50" rows="3" id="pergunta"><? echo $rstemp["perguntas"];?></textarea></td>
-<? }?>
+      <td><textarea name="pergunta" cols="50" rows="3" id="pergunta"><?php echo $rstemp["perguntas"];?></textarea></td>
+<?php }?>
     </tr>
     <tr> 
       <td>Bloco</td>
@@ -44,11 +44,11 @@ $sql_q = mysql_query($sql,$conexao) or die ("<h2>Houve erro na gravação dos dado
         </select></td>
     </tr>
     <tr> 
-      <td colspan="2"><input type="hidden" name="idx" value="<? echo $id; ?>"><input type="submit" value="Alterar"></td>
+      <td colspan="2"><input type="hidden" name="idx" value="<?php echo $id; ?>"><input type="submit" value="Alterar"></td>
     </tr>
   </table>
 </form>
-<? 
+<?php 
 // fecha conexao com o mysql
 mysql_close($conexao);
 

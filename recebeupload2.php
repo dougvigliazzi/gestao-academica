@@ -4,10 +4,10 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 <body bgcolor="#FFFFFF" text="#003399">
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 
-$tabela=$HTTP_POST_VARS["tabela"];
-$csv=$HTTP_POST_VARS["escreve"];
+$tabela=$_POST["tabela"];
+$csv=$_POST["escreve"];
 
 $csv_r="/export/www_root/html/alunos/upload/".$csv;
 echo "Carregar o aquivo<b> \"";
@@ -16,7 +16,7 @@ echo "\"</b>";
 echo " para a tabela:<b> "; echo $tabela;echo " </b>";
 
 
-//$arq=$HTTP_POST_FILES["arquivo"];
+//$arq=$_FILES["arquivo"];
 $arq=$csv;
 echo "<br>nome: ".$arq['name'];
 echo "<br>tamanho: ".$arq['size'];

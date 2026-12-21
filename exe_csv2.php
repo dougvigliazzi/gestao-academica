@@ -5,10 +5,10 @@
 </head>
 
 <body>
-<?
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR']; 
-$tabela=$HTTP_POST_VARS["tabela"];
-$csv=$HTTP_POST_VARS["arquivo"];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ip=$_SERVER['REMOTE_ADDR']; 
+$tabela=$_POST["tabela"];
+$csv=$_POST["arquivo"];
 $data=date("d/m/Y H:i:s");
 $ascii="\\";
 

@@ -4,15 +4,15 @@
 <title>Sistema Matr&iacute;cula</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
-<? 
+<?php require_once __DIR__ . '/../mysql_compat.php'; 
 //registro de session
   session_start();
-  session_register("nome_s");
-  session_register("ra_s");
+  $_SESSION['nome_s'] = $nome_s ?? null;
+  $_SESSION['ra_s'] = $ra_s ?? null;
   
   
-$name_session=$HTTP_POST_VARS["ra"];
-$pass_session=$HTTP_POST_VARS["chave"];
+$name_session=$_POST["ra"];
+$pass_session=$_POST["chave"];
 
 
 $dbname="notas";
@@ -40,16 +40,16 @@ if (($rstemp==0)){
 ?>
 <body>
 <div align="center"><b><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-  <?   echo $nome; ?>
+  <?php   echo $nome; ?>
   </font></b><font size="2" face="Verdana, Arial, Helvetica, sans-serif">, você 
   não é um usuário cadastrado em nosso SISTEMA!<br>
   Tente <A href='login.php'>Conectar-se</a> novamente como um usuário válido 
-  <?   exit();
+  <?php   exit();
 }
 
 $name_session=$ra;
 $pass_session=$senha;
-$ip_session=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+$ip_session=$_SERVER['REMOTE_ADDR'];
 $SID=session_id();
 echo "<center>
 <font size=2 face='Verdana, Arial, Helvetica, sans-serif'><b> Aluno: ";
@@ -68,15 +68,15 @@ echo $ip_session;
   </font> </div>
 <form action="entrada.php" method="post" name="login">
   <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-    <input name="sessao" value="<? echo $SID; ?>" type="hidden">
-    <input name="ra" value="<? echo $ra; ?>" type="hidden">
-	<input name="sem" value="<? echo $semestre; ?>" type="hidden">
-    <input name="nome" value="<? echo $nome;?>" type="hidden">
+    <input name="sessao" value="<?php echo $SID; ?>" type="hidden">
+    <input name="ra" value="<?php echo $ra; ?>" type="hidden">
+	<input name="sem" value="<?php echo $semestre; ?>" type="hidden">
+    <input name="nome" value="<?php echo $nome;?>" type="hidden">
     <input type="submit" value="Conectar">
     </font> </div>
 </form>
 <p align="center"> <font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-<? 
+<?php 
 mysql_close($conexao);
 ?>
   </font> 

@@ -40,7 +40,7 @@ document.csv.escreve.value = temp;
     <input type="hidden" name="escrever">
     <br><select name="tabela">
       <option>Selecione a tabela de destino</option>
-    <?
+    <?php require_once __DIR__ . '/mysql_compat.php';
 
 //abre conexão com o banco
 include "conexao.php";
@@ -50,8 +50,8 @@ $resultado=mysql_query($consulta,$conexao) or die("ERRO");
 while($rstemp=mysql_fetch_array($resultado) ){
 ?>
 	
-      <option value="<?	echo $rstemp["Tables_in_notas"]; ?>"><? echo $rstemp["Tables_in_notas"];?> 
-<? } ?>	  
+      <option value="<?php	echo $rstemp["Tables_in_notas"]; ?>"><?php echo $rstemp["Tables_in_notas"];?> 
+<?php } ?>	  
     </select>
     <br>
     <input name="cheque" type="checkbox" value="checkbox" OnClick="javascript:esc(this.form);">
@@ -59,7 +59,7 @@ while($rstemp=mysql_fetch_array($resultado) ){
     <br>
     <input name="Enviar" type="submit" value="Enviar">
 </form>
-<? 
+<?php 
 // fecha conexao com o mysql
 mysql_close($conexao);
 

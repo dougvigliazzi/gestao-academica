@@ -1,7 +1,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<? 
+<?php require_once __DIR__ . '/mysql_compat.php'; 
 //variáveis
 $sem=$_GET["sem"];
 $r=1;
@@ -49,65 +49,65 @@ $contt=mysql_num_rows($rstemp_c);
       [<a href="resultado_votos_r3.php?sem=5">5</a>] [<a href="resultado_votos_r3.php?sem=6">6</a>] 
       [<a href="resultado_votos_r3.php?sem=7">7</a>] [<a href="resultado_votos_r3.php?sem=8">8</a>] 
       [<a href="resultado_votos_r3.php?sem=9">9</a>] [<a href="resultado_votos_r3.php?sem=10">10</a>] 
-      :::::<font color="#FF0000" size="3"><? echo " $sem º Semestre"; ?></font></strong></font> 
+      :::::<font color="#FF0000" size="3"><?php echo " $sem º Semestre"; ?></font></strong></font> 
     </td>
   </tr>
   <tr> 
     <td colspan="2" rowspan="2" bgcolor="#6699FF"> <div align="center"><font color="#FFFFFF"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">N&ordm; 
         / Pergunta</font></strong></font></div></td>
-    <? while($rstemp2=mysql_fetch_array($rstemp_query2)){?>
+    <?php while($rstemp2=mysql_fetch_array($rstemp_query2)){?>
     <td colspan="5" bgcolor="#6699FF"> <div align="center"><font color="#FFFFFF" size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong> 
-        <?   echo $rstemp2["docente"]; ?>
+        <?php   echo $rstemp2["docente"]; ?>
         / 
-        <?   echo $rstemp2["disciplina"]; ?>
-        </strong></font></div></td><? }?>
+        <?php   echo $rstemp2["disciplina"]; ?>
+        </strong></font></div></td><?php }?>
     </tr>
   <tr> 
-  <?  for($i=1;$i<=8;$i++){ ?>
+  <?php  for($i=1;$i<=8;$i++){ ?>
     <td width="15" bgcolor="#FFFFCC"> 
       <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">
-        <? $x=1; echo $x; ?>
+        <?php $x=1; echo $x; ?>
         </font></strong></div></td>
-    <td width="15"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><? $y=2; echo $y; ?></font></strong></div></td>
+    <td width="15"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><?php $y=2; echo $y; ?></font></strong></div></td>
     <td width="15" bgcolor="#FFFFCC"> 
       <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">
-        <? $w=3; echo $w; ?>
+        <?php $w=3; echo $w; ?>
         </font></strong></div></td>
-    <td width="15"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><? $k=4; echo $k; ?></font></strong></div></td>
+    <td width="15"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><?php $k=4; echo $k; ?></font></strong></div></td>
     <td width="15" bgcolor="#FFFFCC"> 
       <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">
-        <? $z=5; echo $z; ?>
+        <?php $z=5; echo $z; ?>
         </font></strong></div></td>
-    <? 
+    <?php 
 	} ?></tr>
-    <? 
+    <?php 
 		while($rstemp=mysql_fetch_array($rstemp_query)){
 	
 		for($fm=1;$fm<=$contp;$fm++){
 		?>
 		
     <tr><td> <div align="center"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? echo $fm; ?>
+        <?php echo $fm; ?>
         </font> </div></td>
     <td><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? 
+        <?php 
 		echo "----------------"; // $rstempcont_p["id_pergunta"];
 		?>
       </font></td>
-		<? 	for($s=1;$s<=$contt;$s++){
+		<?php 	for($s=1;$s<=$contt;$s++){
  			for($ii=1;$ii<=5;$ii++){ 
 	  			//seleciona respostas
 				$sqltemp_r="select count(*) from resposta where resp$s='$ii' and id_pergunta=$r and semestre=1";
 				$rstemp_r=$rstemp_query=mysql_query($sqltemp_r,$conntemp);
 				$res=mysql_result($rstemp_r,0,0);
 		?>	  
-    		<td bgcolor="#FFFFCC"><div align="center"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><? echo $res; ?></font></div></td>
-		<?   } 
+    		<td bgcolor="#FFFFCC"><div align="center"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><?php echo $res; ?></font></div></td>
+		<?php   } 
 		}
 		$r++;
 	}?>
 	</tr>
-<?	}
+<?php	}
 $rstemp=null;
 $rstemp_r=null;
 $rstemp_c=null;
@@ -115,7 +115,7 @@ $rstemp_c=null;
 </table>
 
 <p> 
-  <? 
+  <?php 
 $sqlcont="select * from controle_ra where semestre = '$sem'";
 $rstempcont=$rstemp_query=mysql_query($sqlcont,$conntemp);
 $cont=mysql_num_rows($rstempcont);
@@ -133,7 +133,7 @@ $total=$cont2/$cont;
 
 echo "<br><b>Total de Registros: </b>$total";
 ?>
-  <?
+  <?php
 mysql_close($conntemp);
 $conntemp=null;
 $rstempcont2=null;

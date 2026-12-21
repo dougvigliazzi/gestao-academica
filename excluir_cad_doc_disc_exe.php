@@ -1,5 +1,5 @@
-<?php
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ip=$_SERVER['REMOTE_ADDR'];
 $data=date("d/m/y  h:i");
 
 $conexao=mysql_connect("localhost","root","") or die ("Configuração de Banco de Dados Errada!");

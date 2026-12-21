@@ -1,13 +1,13 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
 <html>
 <head>
-<?
+<?php
 //variaveis
 
-$name=$HTTP_POST_VARS["nome"];
-$ra=$HTTP_POST_VARS["ra"];
-$sem=$HTTP_POST_VARS["sem"];
-$ip_session=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+$name=$_POST["nome"];
+$ra=$_POST["ra"];
+$sem=$_POST["sem"];
+$ip_session=$_SERVER['REMOTE_ADDR'];
 $SID=session_id();
 
 //abre conexão com o banco

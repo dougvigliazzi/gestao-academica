@@ -1,12 +1,12 @@
-<?php
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
-$docente=$HTTP_POST_VARS['docente'];
-$disciplina=$HTTP_POST_VARS['disciplina'];
-$creditos=$HTTP_POST_VARS['credito'];
-$id=$HTTP_POST_VARS['id'];
-$semestre=$HTTP_POST_VARS['semestre'];
-$cod_disc=$HTTP_POST_VARS['cod_disc'];
-$ativo=$HTTP_POST_VARS["ativo"];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ip=$_SERVER['REMOTE_ADDR'];
+$docente=$_POST['docente'];
+$disciplina=$_POST['disciplina'];
+$creditos=$_POST['credito'];
+$id=$_POST['id'];
+$semestre=$_POST['semestre'];
+$cod_disc=$_POST['cod_disc'];
+$ativo=$_POST["ativo"];
 
 $data=date("d/m/y  h:i");
 

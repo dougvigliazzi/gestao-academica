@@ -6,12 +6,12 @@
 
 <body>
 <font size="3" face="Verdana, Arial, Helvetica, sans-serif"><strong>Inclusão de 
-foto para RA: <? $ra=$_GET["ra"]; echo $ra; ?></strong></font> 
+foto para RA: <?php $ra=$_GET["ra"]; echo $ra; ?></strong></font> 
 <form action="recebeupload.php" method="post" enctype="multipart/form-data" name="csv">
   <p> 
     <input name="arquivo" type="file" value="Clique em procurar" size="50">
     <input type="hidden" name="escreve">
-    <input type="hidden" name="ra" value="<? echo $ra ?>">
+    <input type="hidden" name="ra" value="<?php echo $ra ?>">
 
     <input name="Enviar" type="submit" value="Enviar">
 </form>

@@ -1,13 +1,13 @@
 <html>
 <head>
 <title>Documento sem t&iacute;tulo</title>
-<? 
-$disc=$HTTP_GET_VARS["disc"];
-$disciplina=$HTTP_GET_VARS["disciplina"];
-$ra=$HTTP_GET_VARS["ra"];
-$cred=$HTTP_GET_VARS["credito"];
-$sem=$HTTP_GET_VARS["sem"];
-$nome=$HTTP_GET_VARS["nome"];
+<?php require_once __DIR__ . '/../mysql_compat.php'; 
+$disc=$_GET["disc"];
+$disciplina=$_GET["disciplina"];
+$ra=$_GET["ra"];
+$cred=$_GET["credito"];
+$sem=$_GET["sem"];
+$nome=$_GET["nome"];
 
 //abre conexão com o banco
 include "../conexao.php";

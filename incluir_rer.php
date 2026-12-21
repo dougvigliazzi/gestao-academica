@@ -3,7 +3,7 @@
 <title>Inclus&atilde;o de RER</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 //abre conexão com o banco
 include "conexao.php";
 
@@ -25,9 +25,9 @@ $reg_query=mysql_query($sql,$conexao);
       <td><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">Disciplina</font></strong></td>
       <td> 
         <select name="disciplina" id="select2">
-          <? while($reg=mysql_fetch_array($reg_query)){; ?>
-          <option value="<? echo $reg["id_doc_disc"]; ?>"><? echo $reg["disciplina"]; ?> - <? echo $reg["docente"]; ?></option>
-          <? }; 
+          <?php while($reg=mysql_fetch_array($reg_query)){; ?>
+          <option value="<?php echo $reg["id_doc_disc"]; ?>"><?php echo $reg["disciplina"]; ?> - <?php echo $reg["docente"]; ?></option>
+          <?php }; 
 	   $reg_query=null;
 	   $reg=null;
 	   mysql_close($conexao);

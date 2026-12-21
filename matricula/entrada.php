@@ -2,14 +2,14 @@
 <head>
 <title>[Sistema de Matr&iacute;cula]</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-<?
+<?php require_once __DIR__ . '/../mysql_compat.php';
 //variaveis
 
-$name=$HTTP_POST_VARS["nome"];
-$ra=$HTTP_POST_VARS["ra"];
-$sem=$HTTP_POST_VARS["sem"];
-$nome=$HTTP_SESSION_VARS["nome"];
-$ip_session=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+$name=$_POST["nome"];
+$ra=$_POST["ra"];
+$sem=$_POST["sem"];
+$nome=$_SESSION["nome"];
+$ip_session=$_SERVER['REMOTE_ADDR'];
 $SID=session_id();
 
 $nome_s=$name;
@@ -29,7 +29,7 @@ include "../conexao.php";
   </tr>
   <tr> 
     <td><p align="left"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>[ 
-        Aluno: <? echo $nome_s; echo $nome; echo " - R.A.: "; echo $ra; echo " - ".$sem."<sup>o</sup> Semestre ";?> </strong> 
+        Aluno: <?php echo $nome_s; echo $nome; echo " - R.A.: "; echo $ra; echo " - ".$sem."<sup>o</sup> Semestre ";?> </strong> 
         , Bem Vindo ao Sistema! <strong>]</strong></font></p></td>
     <td> 
       <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"></font></div></td>
@@ -45,7 +45,7 @@ include "../conexao.php";
       
         
 <table width="100%" border="0">
-            <? 
+            <?php 
 
 
 
@@ -57,10 +57,10 @@ $rstemp_query=mysql_query($sqltemp,$conexao);
 ?>
             <tr> 
               <td> <font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Disciplinas 
-                a Cursar:</strong> [<a href="matricular.php?ra=<?  echo $ra; ?>&sem=<? echo $sem;?>&nome=<? echo $name;?>" target="notas"> 
+                a Cursar:</strong> [<a href="matricular.php?ra=<?php  echo $ra; ?>&sem=<?php echo $sem;?>&nome=<?php echo $name;?>" target="notas"> 
                 <font color="#CC3300"><strong>Escolher Disciplinas</strong></font> 
                 </a>] 
-                <?   
+                <?php   
 		$rstemp=null;
 
 		mysql_close($conexao);
@@ -68,7 +68,7 @@ $rstemp_query=mysql_query($sqltemp,$conexao);
 
 
 ?>
-                <strong>::::: Disciplinas Selecionadas:</strong>[<a href="matriculado.php?ra=<?  echo $ra; ?>&sem=<? echo $sem; ?>&nome=<? echo $name; ?>" target="disciplinas"> 
+                <strong>::::: Disciplinas Selecionadas:</strong>[<a href="matriculado.php?ra=<?php  echo $ra; ?>&sem=<?php echo $sem; ?>&nome=<?php echo $name; ?>" target="disciplinas"> 
                 <font color="#CC3300"><strong>Ver Disciplinas</strong></font> 
                 </a>] </font> </td>
         </tr>

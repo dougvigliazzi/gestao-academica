@@ -16,14 +16,14 @@
 -->
 </style>
 </head>
-<? 
+<?php require_once __DIR__ . '/mysql_compat.php'; 
 //registro de session
   session_start();
-  session_register("nome_s");
-  session_register("ra_s");
+  $_SESSION['nome_s'] = $nome_s ?? null;
+  $_SESSION['ra_s'] = $ra_s ?? null;
   
   
-$name_session=$HTTP_GET_VARS["ra"];
+$name_session=$_GET["ra"];
 /*
 $dbname="notas";
 $ra=$name_session;
@@ -90,10 +90,10 @@ $rstemp=mysql_fetch_array($rstemp_query);
   <tr> 
     <td colspan="2">
       <div align="justify">
-<p class="atestado">Atestamos, para os devidos fins, que<strong> <? echo $nome; ?></strong>, 
-          RG<strong> <? echo $rstemp["rg"]; ?></strong> e Registro Acad&ecirc;mico 
-          n&ordm;<strong> <? echo $ra; ?></strong>, &eacute; aluno(a) 
-          regularmente matriculado(a) no ano letivo de <? echo $ano; ?> no Curso 
+<p class="atestado">Atestamos, para os devidos fins, que<strong> <?php echo $nome; ?></strong>, 
+          RG<strong> <?php echo $rstemp["rg"]; ?></strong> e Registro Acad&ecirc;mico 
+          n&ordm;<strong> <?php echo $ra; ?></strong>, &eacute; aluno(a) 
+          regularmente matriculado(a) no ano letivo de <?php echo $ano; ?> no Curso 
           de Ci&ecirc;ncias Biol&oacute;gicas &#8211; Bacharelado, do Campus Experimental 
           do Litoral Paulista, da UNESP, Reconhecido pela Portaria CEE n&ordm; 
           193/2004 &#8211; Publicada no D.O.E. de 10/12/2004, Se&ccedil;&atilde;o 
@@ -107,7 +107,7 @@ $rstemp=mysql_fetch_array($rstemp_query);
   <tr> 
     <td colspan="2"><p align="center">&nbsp;</p>
       <p align="center"><font face="Arial, Helvetica, sans-serif">S&atilde;o Vicente, 
-        <?php echo $dia; ?> de <? echo $mes[$meses];  ?> de <?php echo $ano; ?>. 
+        <?php echo $dia; ?> de <?php echo $mes[$meses];  ?> de <?php echo $ano; ?>. 
         <br>
         </font></p>
       </td>
@@ -121,7 +121,7 @@ $rstemp=mysql_fetch_array($rstemp_query);
         Se&ccedil;&atilde;o T&eacute;cnica de Apoio Acad&ecirc;mico</font></p></td>
   </tr>
 </table>
-<? 
+<?php 
 mysql_close($conexao);
 ?>
 </body>

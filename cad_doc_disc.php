@@ -3,7 +3,7 @@
 <title> </title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 //abre conexão com o banco
 include "conexao.php";
 
@@ -21,9 +21,9 @@ $reg_query=mysql_query($sql,$conexao);
     <tr> 
       <td><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">Docente</font></strong></td>
       <td colspan="3"><select name="docente" id="docente">
-          <? while($reg=mysql_fetch_array($reg_query)){; ?>
-          <option value="<? echo $reg["docente"]; ?>"><? echo $reg["docente"]; ?></option>
-          <? }; 
+          <?php while($reg=mysql_fetch_array($reg_query)){; ?>
+          <option value="<?php echo $reg["docente"]; ?>"><?php echo $reg["docente"]; ?></option>
+          <?php }; 
 	   $reg_query=null;
 	   $reg=null;
 	   mysql_close;
@@ -85,7 +85,7 @@ $reg_query=mysql_query($sql,$conexao);
     </tr>
   </table>
 </form>
-<? 
+<?php 
 // fecha conexao com o mysql
 mysql_close($conexao);
 

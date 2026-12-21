@@ -1,23 +1,23 @@
 <html>
 <body>
-<?
+<?php require_once __DIR__ . '/../mysql_compat.php';
 $ip=getenv('REMOTE_ADDR');//echo $ip;
 $nao=0;
 $datahj = date("Y/m/d");//echo $datahj;
 $horahj = date('H:i:s');//echo $horahj;
-$equip=$HTTP_GET_VARS["txtequip"];
-$setor=$HTTP_GET_VARS["txtsetorb"];
-$nome=$HTTP_GET_VARS["txtnome"];
-$mesp=$HTTP_GET_VARS["txtmes"];//echo $mesp;
-$diap=$HTTP_GET_VARS["txtdia"];//echo $diap;
-$anop=$HTTP_GET_VARS["txtano"];//echo $diap;
+$equip=$_GET["txtequip"];
+$setor=$_GET["txtsetorb"];
+$nome=$_GET["txtnome"];
+$mesp=$_GET["txtmes"];//echo $mesp;
+$diap=$_GET["txtdia"];//echo $diap;
+$anop=$_GET["txtano"];//echo $diap;
   $mespmandar=$mesp;
   if(($mesp==1)and(date('Y')<$anop)){$mespmandar=13;}
-@$horario=$HTTP_GET_VARS["horario"];
-@$local=$HTTP_GET_VARS["txtlocalb"];
-@$colocal=$HTTP_GET_VARS["chkolocal"];//echo $colocal;
-@$olocal=$HTTP_GET_VARS["txtolocal"];
-@$obs=$HTTP_GET_VARS["txtobs"];
+@$horario=$_GET["horario"];
+@$local=$_GET["txtlocalb"];
+@$colocal=$_GET["chkolocal"];//echo $colocal;
+@$olocal=$_GET["txtolocal"];
+@$obs=$_GET["txtobs"];
 $localbom =$local;
 if($colocal=='checkbox'){$localbom=$olocal;}
 //echo "local:".$localbom;
@@ -44,7 +44,7 @@ if($nao==1){?>
                   </td>
                 </tr>
               </table>
-              <? }else{
+              <?php }else{
 if($horario!=0){
 $stringsql = "insert into tabagenda(ip,datafeito,horafeito,setor,requisitante,mespara,";
 $stringsql = $stringsql."localdeuso,codhorapara,equipamento,diapara,anopara,";
@@ -56,7 +56,7 @@ $sqlinsere = mysql_query($stringsql);}
                 <tr bgcolor="#003399"> 
                   <td colspan="2"> 
                     <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="3" color="#FFFFFF"><b><br>
-                      <? echo $equip." ";?>
+                      <?php echo $equip." ";?>
                       <br>
                       <br>
                       </b></font></div>
@@ -69,7 +69,7 @@ $sqlinsere = mysql_query($stringsql);}
                   </td>
                   <td> 
                     <div align="left"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"> 
-                      <? echo " ".$nome; ?>
+                      <?php echo " ".$nome; ?>
                       </font></b></div>
                   </td>
                 </tr>
@@ -80,7 +80,7 @@ $sqlinsere = mysql_query($stringsql);}
                   </td>
                   <td width="57%"> 
                     <div align="left"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="3" color="#000000"> 
-                      <? echo $diap."/".$mesp."/".$anop;?>
+                      <?php echo $diap."/".$mesp."/".$anop;?>
                       </font> </b></div>
                   </td>
                 </tr>
@@ -91,7 +91,7 @@ $sqlinsere = mysql_query($stringsql);}
                   </td>
                   <td width="57%"> 
                     <div align="left"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="3" color="#000000"> 
-                      <? 
+                      <?php 
 						$periodo[1]="manhã 8:00-10:00";
 						$periodo[2]="manhã-10:00-12:00";
 						$periodo[3]="almoço";
@@ -111,7 +111,7 @@ $sqlinsere = mysql_query($stringsql);}
                   </td>
                   <td width="57%"> 
                     <div align="left"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="3" color="#000000"> 
-                      <? echo $localbom;?>
+                      <?php echo $localbom;?>
                       </font> </b></div>
                   </td>
                 </tr>
@@ -121,8 +121,8 @@ $sqlinsere = mysql_query($stringsql);}
                   </td>
                   <td width="57%"> 
                     <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="3" color="#000000"> 
-                      <?if($obs!=''){?>
-                      <textarea cols="20" rows="4"><?echo $obs;?></textarea>
+                      <?php if($obs!=''){?>
+                      <textarea cols="20" rows="4"><?php echo $obs;?></textarea>
                       <?}else{?>
                       <b>-----</b> 
                       <?}?>
@@ -166,19 +166,19 @@ $sqlinsere = mysql_query($stringsql);}
                 <input type="button" name="Submit" value="OK" onClick="window.close();">
                 </font></font></font></font></font><br>
               </p>
-              <?
+              <?php
 			  $sqlcodigo = mysql_query("select codigo from equipamentos where equipamento='$equip'");
 			  while($lincod = mysql_fetch_array($sqlcodigo)){$codequip=$lincod[0];}
 			  ?>
               <script>
 			  //,'menubar=no,resizable=no,height=500,width=755,left=5,screenX=5,top=5,screenY=5'
-			  codequip="<? echo $codequip;?>";
-			  mes="<? echo $mespmandar;?>";
+			  codequip="<?php echo $codequip;?>";
+			  mes="<?php echo $mespmandar;?>";
 			  pagina="agenda.php?txtequip="+codequip+"&txtmes="+mes+"";
 			  window.open(pagina,'principal','scrollbars,menubar=no,resizable=no,height=520,width=775,left=5,screenX=5,top=5,screenY=5');
 			  </script>
-              <? $fecha = mysql_close($conn);?>
-			  <?
+              <?php $fecha = mysql_close($conn);?>
+			  <?php
 			 if($obs==""){$obs="Sem observações.";}
 $EmailRemetente = "paulo@csv.unesp.br";
 $EmailDestinatario = "paulo@csv.unesp.br,claudio@csv.unesp.br,douglas@csv.unesp.br";

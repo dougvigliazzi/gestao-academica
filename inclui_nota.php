@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 <body oncontextmenu="return false" ondragstart="return false" onselectstart="return false" onview="return false">
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 $disc=$_POST["disciplina"];
 $sem=$_POST["semestre"];
 $ra=$_POST["ra"];

@@ -1,4 +1,4 @@
-<?php
+<?php require_once __DIR__ . '/../mysql_compat.php';
 $user="root";
 $chave="";
 $db="notas";
