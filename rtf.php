@@ -1,4 +1,4 @@
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 include "conexao.php";
 
 $lista="SELECT nome,ra FROM aluno_cad WHERE ra <= '02%'";

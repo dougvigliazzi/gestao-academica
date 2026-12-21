@@ -4,14 +4,14 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 <body oncontextmenu="return false" ondragstart="return false" onselectstart="return false" onview="return false">
-<?
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ip=$_SERVER['REMOTE_ADDR'];
 $disc=$_POST["disciplina"];
 $sem=$_POST["semestre"];
 $doc=$_POST["docente"];
 $cred=$_POST["credito"];
 $tipo=$_POST["tipo"];
-$cod_disc=$HTTP_POST_VARS['cod_disc'];
+$cod_disc=$_POST['cod_disc'];
 $ativo=$_POST["ativo"];
 
 //abre conexão com o banco

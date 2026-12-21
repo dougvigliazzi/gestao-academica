@@ -4,8 +4,8 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 <body oncontextmenu="return false" ondragstart="return false" onselectstart="return false" onview="return false">
-<?
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ip=$_SERVER['REMOTE_ADDR'];
 $disc=$_POST["disciplina"];
 $ra=$_POST["ra"];
 

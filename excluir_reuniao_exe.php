@@ -1,4 +1,4 @@
-<?php
+<?php require_once __DIR__ . '/mysql_compat.php';
 
 //abre conexão com o banco
 include "conexao.php";

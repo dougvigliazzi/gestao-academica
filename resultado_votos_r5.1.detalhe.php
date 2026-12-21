@@ -1,7 +1,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<? 
+<?php require_once __DIR__ . '/mysql_compat.php'; 
 //variáveis
 $sem=$_GET["sem"];
 $disc=$_GET["id_disc"];
@@ -67,7 +67,7 @@ $perg[25]= " A retenção final do conteúdo de cada disciplina foi...";
 
 
 ?>
-<title>Resultado : Avaliação de Docentes : <? echo $sem;?>º Semestre</title>
+<title>Resultado : Avaliação de Docentes : <?php echo $sem;?>º Semestre</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 
@@ -80,51 +80,51 @@ $perg[25]= " A retenção final do conteúdo de cada disciplina foi...";
     </td>
   </tr>
   <tr> 
-    <?
+    <?php
 $zz=1;
 while($rstemp2=mysql_fetch_array($rstemp_query2)){
 ?>
     <td rowspan="2" bgcolor="#6699FF"> <div align="center"><font color="#FFFFFF"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif">N&ordm; 
         da Pergunta</font></strong></font></div></td>
     <td colspan="6" bgcolor="#6699FF" width="120"> <div align="center"><font color="#FFFFFF" size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong> 
-        <? $idd[$zz]=$rstemp2["id_doc_disc"];  echo $rstemp2["docente"]; ?>
-        / <? echo $rstemp2["disciplina"]; echo " - $idd[$zz]" ?> </strong></font></div></td>
+        <?php $idd[$zz]=$rstemp2["id_doc_disc"];  echo $rstemp2["docente"]; ?>
+        / <?php echo $rstemp2["disciplina"]; echo " - $idd[$zz]" ?> </strong></font></div></td>
   </tr>
   <tr> 
     <td width="20"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? $k=0; echo $k; ?>
+        <?php $k=0; echo $k; ?>
         <br>
         <img src="imagens/b0.jpg" width="15" height="15"> </font></strong></div></td>
     <td width="20" bgcolor="#FFFFCC"><div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? $x=1; echo $x; ?>
+        <?php $x=1; echo $x; ?>
         <br>
         <img src="imagens/b1.jpg" width="15" height="15"> </font></strong></div></td>
     <td width="20"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? $y=2; echo $y; ?>
+        <?php $y=2; echo $y; ?>
         <br>
         <img src="imagens/b2.jpg" width="15" height="15"> </font></strong></div></td>
     <td width="20" bgcolor="#FFFFCC"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? $w=3; echo $w; ?>
+        <?php $w=3; echo $w; ?>
         <br>
         <img src="imagens/b3.jpg" width="15" height="15"> </font></strong></div></td>
     <td width="20"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? $k=4; echo $k; ?>
+        <?php $k=4; echo $k; ?>
         <br>
         <img src="imagens/b4.jpg" width="15" height="15"> </font></strong></div></td>
     <td width="30"> <div align="center"><strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? $k="Total"; echo $k; ?>
+        <?php $k="Total"; echo $k; ?>
         </font></strong></div></td>
   </tr>
   <tr> 
-    <? 
+    <?php 
 	
 		for($fm=1;$fm<=$contp;$fm++){
 	?>
     <td> <div align="left"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
-        <? echo "$fm ) $perg[$fm]"; ?> </font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
+        <?php echo "$fm ) $perg[$fm]"; ?> </font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
         </font></div></td>
     <td colspan=5 valign="middle" bgcolor="#FFFFCC"> 
-      <? 
+      <?php 
 			
   			for($ii=0;$ii<=4;$ii++){ 
 			
@@ -142,13 +142,13 @@ while($rstemp2=mysql_fetch_array($rstemp_query2)){
 				}
 				
 		?>
-      <img src="imagens/b<? echo $ii;?>.jpg" width="<? echo $percentual;?>" height="15" border="0" vspace="0" alt="<? echo $percentual;?>"> 
-      <? 		}	 
+      <img src="imagens/b<?php echo $ii;?>.jpg" width="<?php echo $percentual;?>" height="15" border="0" vspace="0" alt="<?php echo $percentual;?>"> 
+      <?php 		}	 
 ?>
     </td>
-    <td><font size="2"><? echo $total;?></font></td>
+    <td><font size="2"><?php echo $total;?></font></td>
   </tr>
-  <? }
+  <?php }
  $zz++; 
 
 	}
@@ -159,7 +159,7 @@ $rstemp_c=null;
 </table>
 
 <p> 
-  <? 
+  <?php 
 mysql_close($conexao);
 $conexao=null;
 $rstempcont2=null;

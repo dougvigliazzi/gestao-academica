@@ -1,8 +1,8 @@
-<?php
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
-$pergunta=$HTTP_POST_VARS['pergunta'];
-$bloco=$HTTP_POST_VARS['bloco'];
-$id=$HTTP_POST_VARS['idx'];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ip=$_SERVER['REMOTE_ADDR'];
+$pergunta=$_POST['pergunta'];
+$bloco=$_POST['bloco'];
+$id=$_POST['idx'];
 
 $data=date("d/m/y  h:i");
 

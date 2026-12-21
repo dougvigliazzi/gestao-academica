@@ -1,11 +1,11 @@
-<?php require_once('Connections/anchieta.php'); ?>
+<?php require_once __DIR__ . '/mysql_compat.php'; require_once('Connections/anchieta.php'); ?>
 <?php
-$currentPage = $HTTP_SERVER_VARS["PHP_SELF"];
+$currentPage = $_SERVER["PHP_SELF"];
 
 $maxRows_rs = 10;
 $pageNum_rs = 0;
-if (isset($HTTP_GET_VARS['pageNum_rs'])) {
-  $pageNum_rs = $HTTP_GET_VARS['pageNum_rs'];
+if (isset($_GET['pageNum_rs'])) {
+  $pageNum_rs = $_GET['pageNum_rs'];
 }
 $startRow_rs = $pageNum_rs * $maxRows_rs;
 
@@ -15,8 +15,8 @@ $query_limit_rs = sprintf("%s LIMIT %d, %d", $query_rs, $startRow_rs, $maxRows_r
 $rs = mysql_query($query_limit_rs, $anchieta) or die(mysql_error());
 $row_rs = mysql_fetch_assoc($rs);
 
-if (isset($HTTP_GET_VARS['totalRows_rs'])) {
-  $totalRows_rs = $HTTP_GET_VARS['totalRows_rs'];
+if (isset($_GET['totalRows_rs'])) {
+  $totalRows_rs = $_GET['totalRows_rs'];
 } else {
   $all_rs = mysql_query($query_rs);
   $totalRows_rs = mysql_num_rows($all_rs);
@@ -24,8 +24,8 @@ if (isset($HTTP_GET_VARS['totalRows_rs'])) {
 $totalPages_rs = ceil($totalRows_rs/$maxRows_rs)-1;
 
 $queryString_rs = "";
-if (!empty($HTTP_SERVER_VARS['QUERY_STRING'])) {
-  $params = explode("&", $HTTP_SERVER_VARS['QUERY_STRING']);
+if (!empty($_SERVER['QUERY_STRING'])) {
+  $params = explode("&", $_SERVER['QUERY_STRING']);
   $newParams = array();
   foreach ($params as $param) {
     if (stristr($param, "pageNum_rs") == false && 

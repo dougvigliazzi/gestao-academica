@@ -1,6 +1,6 @@
 <html>
 
-<? // conexao com o mysql
+<?php require_once __DIR__ . '/mysql_compat.php'; // conexao com o mysql
 
 //abre conexão com o banco
 include "conexao.php";
@@ -33,7 +33,7 @@ while ($reg = mysql_fetch_array($resultado)) {
 ?>
   
   <tr> 
-    <td><a href="atestado_matricula.php?hash=<? echo session_id(); ?>&data=<?php echo $data; ?>&md5=<?php echo md5('douglas'); ?>&nome=<?php echo $reg["nome"]; ?>&ra=<?php echo $reg["ra"]; ?>"></i><img src=imagens/button_edit.png width=20 border=0 alt="Atestado Matricula"></a> 
+    <td><a href="atestado_matricula.php?hash=<?php echo session_id(); ?>&data=<?php echo $data; ?>&md5=<?php echo md5('douglas'); ?>&nome=<?php echo $reg["nome"]; ?>&ra=<?php echo $reg["ra"]; ?>"></i><img src=imagens/button_edit.png width=20 border=0 alt="Atestado Matricula"></a> 
     </td>
     <td><b> RA: </b><i> 
       <?php echo $reg["ra"]; ?>

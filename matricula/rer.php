@@ -1,6 +1,6 @@
 <html>
 <head>
-<?
+<?php require_once __DIR__ . '/../mysql_compat.php';
 //abre conexão com o banco
 include "../conexao.php";
 
@@ -30,16 +30,16 @@ $rslista_query=mysql_query($sql,$conexao);
         </font> </strong> </td>
       <td><select name="disc">
           <option value="rer.php" selected>Disciplina - Semestre</option>
-          <? while($rslista=mysql_fetch_array($rslista_query)){
+          <?php while($rslista=mysql_fetch_array($rslista_query)){
 
 ?>
-          <option value="<?  echo $rslista["id_doc_disc"]; ?>"><? echo $rslista["disciplina"]; ?> 
+          <option value="<?php  echo $rslista["id_doc_disc"]; ?>"><?php echo $rslista["disciplina"]; ?> 
           - 
-          <?   echo $rslista["semestre"]; ?>
+          <?php   echo $rslista["semestre"]; ?>
           </option>
-          <?   } ?>
+          <?php   } ?>
         </select>
-        <input name="creditos" type="hidden" value="<?  echo $rslista["creditos"]; ?>"></td>
+        <input name="creditos" type="hidden" value="<?php  echo $rslista["creditos"]; ?>"></td>
     </tr>
     <tr> 
       <td colspan="2"><div align="center">
@@ -50,7 +50,7 @@ $rslista_query=mysql_query($sql,$conexao);
   <strong></strong> <strong><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><br>
   </font></strong> 
 </form>
-<? 
+<?php 
 
 $rslista=null;
 

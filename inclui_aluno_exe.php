@@ -4,9 +4,9 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 <body oncontextmenu="return false" ondragstart="return false" onselectstart="return false" onview="return false">
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 //variaveis aluno e aluno_cad
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+$ip=$_SERVER['REMOTE_ADDR'];
 $ra=$_POST["ra"];
 $nome=$_POST["nome"];
 $senha=$_POST["senha"];

@@ -3,12 +3,12 @@
 <title>Documento sem t&iacute;tulo</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 
-<? 
-$disc=$HTTP_GET_VARS["disc"];
-$disciplina=$HTTP_GET_VARS["disciplina"];
-$ra=$HTTP_GET_VARS["ra"];
-$cred=$HTTP_GET_VARS["credito"];
-$sem=$HTTP_GET_VARS["sem"];
+<?php require_once __DIR__ . '/../mysql_compat.php'; 
+$disc=$_GET["disc"];
+$disciplina=$_GET["disciplina"];
+$ra=$_GET["ra"];
+$cred=$_GET["credito"];
+$sem=$_GET["sem"];
 
 //abre conexão com o banco
 include "../conexao.php";

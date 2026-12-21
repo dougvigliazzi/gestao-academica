@@ -3,7 +3,7 @@
 <!-- PARTE 1 PHP: CRIAR FORMATO DE APRESENTAÇÃO DO SUBMENU - NÃO MEXER NESSE CÓDIGO -->
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
-<form action="<? echo $PATH_INFO; ?>"  name="formmenu_esq" method="post">
+<form action="<?php echo $PATH_INFO; ?>"  name="formmenu_esq" method="post">
 <input name="menu_esq1" type="text" style="display:none" value="<?php if($_REQUEST['menu_esq1'] != null){ ?>
 <?php echo $_REQUEST['menu_esq1'];?>
 <?php }else{?>

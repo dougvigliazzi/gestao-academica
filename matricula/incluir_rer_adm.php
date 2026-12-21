@@ -5,10 +5,10 @@
 
 
 
-<? 
-$disc=$HTTP_POST_VARS["disc"];
-$ra=$HTTP_POST_VARS["ra"];
-$cred=$HTTP_POST_VARS["credito"];
+<?php require_once __DIR__ . '/../mysql_compat.php'; 
+$disc=$_POST["disc"];
+$ra=$_POST["ra"];
+$cred=$_POST["credito"];
 
 //abre conexão com o banco
 include "../conexao.php";

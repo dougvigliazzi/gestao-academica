@@ -1,4 +1,4 @@
-<?php
+<?php require_once __DIR__ . '/../mysql_compat.php';
 
 $disciplina=$_GET["disciplina"];
 $disc=$_GET["disc"];

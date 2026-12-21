@@ -1,8 +1,8 @@
-<?php require_once('Connections/anchieta.php'); ?>
+<?php require_once __DIR__ . '/mysql_compat.php'; require_once('Connections/anchieta.php'); ?>
 <?php
 function GetSQLValueString($theValue, $theType, $theDefinedValue = "", $theNotDefinedValue = "") 
 {
-  $theValue = (!get_magic_quotes_gpc()) ? addslashes($theValue) : $theValue;
+  $theValue = (!false) ? addslashes($theValue) : $theValue;
 
   switch ($theType) {
     case "text":
@@ -25,25 +25,25 @@ function GetSQLValueString($theValue, $theType, $theDefinedValue = "", $theNotDe
   return $theValue;
 }
 
-$editFormAction = $HTTP_SERVER_VARS['PHP_SELF'];
-if (isset($HTTP_SERVER_VARS['QUERY_STRING'])) {
-  $editFormAction .= "?" . $HTTP_SERVER_VARS['QUERY_STRING'];
+$editFormAction = $_SERVER['PHP_SELF'];
+if (isset($_SERVER['QUERY_STRING'])) {
+  $editFormAction .= "?" . $_SERVER['QUERY_STRING'];
 }
 
-if ((isset($HTTP_POST_VARS["MM_update"])) && ($HTTP_POST_VARS["MM_update"] == "form1")) {
+if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "form1")) {
   $updateSQL = sprintf("UPDATE aluno SET nome=%s, senha=%s, semestre=%s WHERE ra=%s",
-                       GetSQLValueString($HTTP_POST_VARS['textfield'], "text"),
-                       GetSQLValueString($HTTP_POST_VARS['textfield2'], "text"),
-                       GetSQLValueString($HTTP_POST_VARS['textfield3'], "int"),
-                       GetSQLValueString($HTTP_POST_VARS['hiddenField'], "text"));
+                       GetSQLValueString($_POST['textfield'], "text"),
+                       GetSQLValueString($_POST['textfield2'], "text"),
+                       GetSQLValueString($_POST['textfield3'], "int"),
+                       GetSQLValueString($_POST['hiddenField'], "text"));
 
   mysql_select_db($database_anchieta, $anchieta);
   $Result1 = mysql_query($updateSQL, $anchieta) or die(mysql_error());
 }
 
 $colname_registros = "1";
-if (isset($HTTP_GET_VARS['ra'])) {
-  $colname_registros = (get_magic_quotes_gpc()) ? $HTTP_GET_VARS['ra'] : addslashes($HTTP_GET_VARS['ra']);
+if (isset($_GET['ra'])) {
+  $colname_registros = (false) ? $_GET['ra'] : addslashes($_GET['ra']);
 }
 mysql_select_db($database_anchieta, $anchieta);
 $query_registros = sprintf("SELECT * FROM aluno WHERE ra = '%s' ORDER BY nome ASC", $colname_registros);

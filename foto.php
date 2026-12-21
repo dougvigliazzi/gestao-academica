@@ -1,4 +1,4 @@
-<? 
+<?php require_once __DIR__ . '/mysql_compat.php'; 
 $ra=$_GET["ra"];
 
 //abre conexão com o banco

@@ -1,6 +1,6 @@
-<?php
+<?php require_once __DIR__ . '/mysql_compat.php';
 
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
+$ip=$_SERVER['REMOTE_ADDR'];
 $data=date("d/m/y  h:i");
 $tabela=$_GET["tabela"]; 
 

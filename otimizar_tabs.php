@@ -1,7 +1,7 @@
 <html>
 <body>
 
-<? // conexao com o mysql
+<?php require_once __DIR__ . '/mysql_compat.php'; // conexao com o mysql
 
 //abre conexão com o banco
 include "conexao.php";
@@ -14,7 +14,7 @@ $cont=1;
 echo "<h1><FONT FACE=ARIAL><center>Otimiza&ccedil;&atilde;o de Tabelas<p>Total de itens <b>$totallinhas</b>.</center></font></h1><p>\n";
 ?>
 <a href="otimizar_todas_tabs_exe.php">Otimizar Todas as Tabelas na BASE Notas</a>
-<?
+<?php
 echo "<hr><table>\n";
 $ii=0;
 while ($reg = mysql_fetch_array($resultado)) {

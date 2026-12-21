@@ -37,11 +37,11 @@ function MM_swapImage() { //v3.0
 </head>
 
 <body onLoad="MM_preloadImages('imagens/xis.gif','imagens/x.gif')">
-<? 
-$dis=$HTTP_GET_VARS["d"];
-$sem=$HTTP_GET_VARS["sem"];
-$ra=$HTTP_GET_VARS["ra"];
-$nome=$HTTP_GET_VARS["nome"];
+<?php require_once __DIR__ . '/../mysql_compat.php'; 
+$dis=$_GET["d"];
+$sem=$_GET["sem"];
+$ra=$_GET["ra"];
+$nome=$_GET["nome"];
 
 //abre conexão com o banco
 include "../conexao.php";
@@ -66,7 +66,7 @@ $rs_rer_query=mysql_query($sql_rer,$conexao);
     <td><font size="3" face="Verdana, Arial, Helvetica, sans-serif"><strong> 
       <div align="center">Disciplinas dispon&iacute;veis para matricula para o 
         [<font color="#0066CC"> R.A. 
-        <?   echo $ra ; ?>
+        <?php   echo $ra ; ?>
         </font>]</div>
       </strong></font> </td>
   </tr>
@@ -78,7 +78,7 @@ $rs_rer_query=mysql_query($sql_rer,$conexao);
             <div align="center"></div></td>
           <td colspan="2"> <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Cr&eacute;d:</strong></font> 
               <font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-              <? 
+              <?php 
 				$conta=1;
 			  	//escreve os registros de RER selecionados
 	   			while($rs_rer=mysql_fetch_array($rs_rer_query) ){?>
@@ -88,13 +88,13 @@ $rs_rer_query=mysql_query($sql_rer,$conexao);
           <td width="10"> <div align="left"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"></font></div>
             <div align="center"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
               </font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><b> 
-              <? echo $conta;?> </b></font></div></td>
-          <td><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><? $dsc=$rs_rer["disciplina"];echo strtoupper($dsc); ?></strong></font></td>
+              <?php echo $conta;?> </b></font></div></td>
+          <td><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><?php $dsc=$rs_rer["disciplina"];echo strtoupper($dsc); ?></strong></font></td>
           <td width="5%"> <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><b> 
-              </b></font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><? echo $rs_rer["creditos"];?> </strong></font><br>
+              </b></font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><?php echo $rs_rer["creditos"];?> </strong></font><br>
             </div></td>
-          <td width="5%"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><b><a href="incluir_rer.php?ra=<? echo $ra; ?>&disc=<? echo $rs_rer["id_doc_disc"]; ?>&credito=0&sem=<? echo $sem; ?>&disciplina=<? echo $rs_rer["disciplina"]; ?>&nome=<? echo $nome; ?>" target="disciplinas" onClick="MM_swapImage('Image1<? echo $conta?>','','imagens/x.gif',1)"><img src="imagens/visto.gif" name="Image1<? echo $conta?>" width="20" height="20" border="0" id="Imagel<? echo $conta;?>" alt="Incluir/Excluir"></a></b></font></div></td>
-	<? 
+          <td width="5%"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><b><a href="incluir_rer.php?ra=<?php echo $ra; ?>&disc=<?php echo $rs_rer["id_doc_disc"]; ?>&credito=0&sem=<?php echo $sem; ?>&disciplina=<?php echo $rs_rer["disciplina"]; ?>&nome=<?php echo $nome; ?>" target="disciplinas" onClick="MM_swapImage('Image1<?php echo $conta?>','','imagens/x.gif',1)"><img src="imagens/visto.gif" name="Image1<?php echo $conta?>" width="20" height="20" border="0" id="Imagel<?php echo $conta;?>" alt="Incluir/Excluir"></a></b></font></div></td>
+	<?php 
 		  $conta++;
 		  }  
 		  
@@ -117,7 +117,7 @@ $rs_rer_query=mysql_query($sql_rer,$conexao);
             <div align="center"></div></td>
           <td colspan="2"> <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><strong>Cr&eacute;d:</strong></font> 
               <font size="2" face="Verdana, Arial, Helvetica, sans-serif"> 
-              <? 
+              <?php 
 				$cont=1;
 			  	//escreve os registros selecionados
 	   			while($rstemp=mysql_fetch_array($rstemp_query) ){?>
@@ -127,13 +127,13 @@ $rs_rer_query=mysql_query($sql_rer,$conexao);
           <td width="10"> <div align="left"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"></font></div>
             <div align="center"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"> 
               </font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><b> 
-              <? echo $cont;?> </b></font></div></td>
-          <td><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><? $dscr=$rstemp["disciplina"]; echo strtoupper($dscr); ?></strong></font></td>
+              <?php echo $cont;?> </b></font></div></td>
+          <td><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><?php $dscr=$rstemp["disciplina"]; echo strtoupper($dscr); ?></strong></font></td>
           <td width="5%"> <div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><b> 
-              </b></font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><? echo $rstemp["creditos"]; ?></strong></font><br>
+              </b></font><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong><?php echo $rstemp["creditos"]; ?></strong></font><br>
             </div></td>
-          <td width="5%"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><b><a href="incluir.php?ra=<? echo $ra; ?>&disc=<? echo $rstemp["id_doc_disc"]; ?>&sem=<? echo $sem; ?>&credito=<? echo $rstemp["creditos"]; ?>&disciplina=<? echo $rstemp["disciplina"]; ?>&nome=<? echo $nome; ?>" target="disciplinas" onClick="MM_swapImage('Image1l<? echo $cont?>','','imagens/x.gif',1)"><img src="imagens/visto.gif" name="Image1l<? echo $cont?>" width="20" height="20" border="0" id="Image1l<? echo $cont?>" alt="Incluir/Excluir"></a></b></font></div></td>
-          <? 
+          <td width="5%"><div align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><b><a href="incluir.php?ra=<?php echo $ra; ?>&disc=<?php echo $rstemp["id_doc_disc"]; ?>&sem=<?php echo $sem; ?>&credito=<?php echo $rstemp["creditos"]; ?>&disciplina=<?php echo $rstemp["disciplina"]; ?>&nome=<?php echo $nome; ?>" target="disciplinas" onClick="MM_swapImage('Image1l<?php echo $cont?>','','imagens/x.gif',1)"><img src="imagens/visto.gif" name="Image1l<?php echo $cont?>" width="20" height="20" border="0" id="Image1l<?php echo $cont?>" alt="Incluir/Excluir"></a></b></font></div></td>
+          <?php 
 		  $cont++;
 		  }  
 		  

@@ -1,6 +1,6 @@
-<?php require_once('Connections/anchieta.php'); ?>
+<?php require_once __DIR__ . '/mysql_compat.php'; require_once('Connections/anchieta.php'); ?>
 <?php
-$currentPage = $HTTP_SERVER_VARS["PHP_SELF"];
+$currentPage = $_SERVER["PHP_SELF"];
 $disciplina=$_GET["id_doc_disc"];
 
 $ano=date("Y");
@@ -15,8 +15,8 @@ $sem="2";
 
 $maxRows_chamada = 20;
 $pageNum_chamada = 0;
-if (isset($HTTP_GET_VARS['pageNum_chamada'])) {
-  $pageNum_chamada = $HTTP_GET_VARS['pageNum_chamada'];
+if (isset($_GET['pageNum_chamada'])) {
+  $pageNum_chamada = $_GET['pageNum_chamada'];
 }
 $startRow_chamada = $pageNum_chamada * $maxRows_chamada;
 
@@ -28,8 +28,8 @@ $query_limit_chamada = sprintf("%s LIMIT %d, %d", $query_chamada, $startRow_cham
 $chamada = mysql_query($query_limit_chamada, $anchieta) or die(mysql_error());
 $row_chamada = mysql_fetch_assoc($chamada);
 
-if (isset($HTTP_GET_VARS['totalRows_chamada'])) {
-  $totalRows_chamada = $HTTP_GET_VARS['totalRows_chamada'];
+if (isset($_GET['totalRows_chamada'])) {
+  $totalRows_chamada = $_GET['totalRows_chamada'];
 } else {
   $all_chamada = mysql_query($query_chamada);
   $totalRows_chamada = mysql_num_rows($all_chamada);
@@ -37,8 +37,8 @@ if (isset($HTTP_GET_VARS['totalRows_chamada'])) {
 $totalPages_chamada = ceil($totalRows_chamada/$maxRows_chamada)-1;
 
 $queryString_chamada = "";
-if (!empty($HTTP_SERVER_VARS['QUERY_STRING'])) {
-  $params = explode("&", $HTTP_SERVER_VARS['QUERY_STRING']);
+if (!empty($_SERVER['QUERY_STRING'])) {
+  $params = explode("&", $_SERVER['QUERY_STRING']);
   $newParams = array();
   foreach ($params as $param) {
     if (stristr($param, "pageNum_chamada") == false && 

@@ -3,7 +3,7 @@
 <title> </title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 $conntemp=mysql_connect("localhost","root","");
 mysql_select_db("notas",$conntemp);
 $sql="select distinct docente from doc_disc where docente is not null";

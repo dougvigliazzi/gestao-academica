@@ -4,11 +4,11 @@
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 <body bgcolor="#FFFFFF" text="#003399">
-<?
+<?php require_once __DIR__ . '/mysql_compat.php';
 include "conexao.php";
 
 $ra=$_POST["ra"];
-$arq=$HTTP_POST_FILES["arquivo"];
+$arq=$_FILES["arquivo"];
 $tamanho=$arq['size'];
 echo "<br>nome: ".$arq['name'];
 echo "<br>tamanho: ".$arq['size'];

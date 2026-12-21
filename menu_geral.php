@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
@@ -10,7 +11,7 @@
   <tr bgcolor="#6699CC"> 
     <td> <div align="center"><strong><font color="#FFFFFF" size="5" face="Verdana, Arial, Helvetica, sans-serif">Gerenciador 
         Acad&ecirc;mico</font></strong></div></td>
-    <td><div align="right"><font color="#FFFFFF" size="2" face="Verdana, Arial, Helvetica, sans-serif"><?php echo "USUÁRIO: <B>".$HTTP_SESSION_VARS["usuario"]; ?></B>&nbsp;</font></div></td>
+    <td><div align="right"><font color="#FFFFFF" size="2" face="Verdana, Arial, Helvetica, sans-serif"><?php echo "USUÁRIO: <B>".$_SESSION["usuario"]; ?></B>&nbsp;</font></div></td>
   </tr>
 </table>
 </body>

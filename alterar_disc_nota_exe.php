@@ -1,10 +1,10 @@
-<?php
-$ip=$HTTP_SERVER_VARS['REMOTE_ADDR'];
-$id=$HTTP_POST_VARS['id'];
-$disciplina=$HTTP_POST_VARS['disciplina'];
-$nota=$HTTP_POST_VARS['nota'];
-$falta=$HTTP_POST_VARS['falta'];
-$situacao=$HTTP_POST_VARS['situacao'];
+<?php require_once __DIR__ . '/mysql_compat.php';
+$ip=$_SERVER['REMOTE_ADDR'];
+$id=$_POST['id'];
+$disciplina=$_POST['disciplina'];
+$nota=$_POST['nota'];
+$falta=$_POST['falta'];
+$situacao=$_POST['situacao'];
 
 $data=date("d/m/y  h:i");
 
