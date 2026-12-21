@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <html>
 <head>
 <?php require_once __DIR__ . '/../mysql_compat.php'; 
